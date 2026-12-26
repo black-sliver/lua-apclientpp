@@ -44,6 +44,7 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           path: src
+          persist-credentials: false
 
       - name: Download ${{ matrix.lua }} Artifacts
         id: download-artifact
