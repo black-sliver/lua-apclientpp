@@ -36,9 +36,9 @@ jobs:
 
     steps:
       - name: Install python
-        uses: actions/setup-python@v7.0.0
+        uses: actions/setup-python@v7.1.0
         with:
-          python-version: '~3.14.9'
+          python-version: '~3.14.11'
 
       - name: Checkout requirements file
         uses: actions/checkout@v7.0.1
