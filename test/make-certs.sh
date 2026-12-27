@@ -8,10 +8,12 @@ else
     dest="."
 fi
 
+ip="$("$dest/test/get_ip.py")"
+
 openssl req -x509 -newkey ed25519 -days 1 \
   -noenc -keyout "${dest}/trusted-key.pem" -out "${dest}/trusted.pem" -subj "/CN=localhost" \
-  -addext "subjectAltName=DNS:localhost,IP:127.0.0.1"
+  -addext "subjectAltName=DNS:localhost,IP:127.0.0.1,IP:$ip"
 
 openssl req -x509 -newkey ed25519 -days 1 \
   -noenc -keyout "${dest}/untrusted-key.pem" -out "${dest}/untrusted.pem" -subj "/CN=localhost" \
-  -addext "subjectAltName=DNS:localhost,IP:127.0.0.1"
+  -addext "subjectAltName=DNS:localhost,IP:127.0.0.1,IP:$ip"
